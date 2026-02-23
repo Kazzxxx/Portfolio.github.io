@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ポートフォリオ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-start: #f1f3f5;
+            --bg-end: #e8ebef;
+            --surface: #ffffff;
+            --text-main: #1e293b;
+            --text-soft: #64748b;
+            --line: #dbe3ee;
+            --accent: #0f766e;
+            --accent-2: #0284c7;
+            --shadow: 0 18px 45px rgba(15, 118, 110, 0.14);
+            --radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 32px 20px 46px;
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.7;
+            color: var(--text-main);
+            background: linear-gradient(165deg, var(--bg-start), var(--bg-end));
+        }
+
+        .page {
+            max-width: 960px;
+            margin: 0 auto;
+            background: color-mix(in srgb, var(--surface) 93%, #edf7ff 7%);
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            animation: rise-in 0.8s ease-out;
+        }
+
+        header {
+            position: relative;
+            padding: 72px 28px 46px;
+            text-align: center;
+            color: #f8fffe;
+            background: linear-gradient(120deg, #0f766e, #0369a1 55%, #0891b2);
+            background-size: 200% 200%;
+            animation: header-flow 8s ease-in-out infinite;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 -1px;
+            height: 18px;
+            background: linear-gradient(90deg, #ffffff00, #ffffff80 30%, #ffffff00 65%);
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+            font-family: 'Barlow', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            letter-spacing: 0.03em;
+        }
+
+        header p {
+            margin: 0;
+            font-weight: 500;
+            font-size: clamp(1rem, 2.4vw, 1.28rem);
+            color: #dcf4ff;
+        }
+
+        main {
+            padding: 26px;
+            display: grid;
+            gap: 16px;
+        }
+
+        section h2 {
+            margin: 0 0 14px;
+            padding-left: 11px;
+            border-left: 5px solid var(--accent-2);
+            font-family: 'Barlow', sans-serif;
+            letter-spacing: 0.03em;
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        section {
+            padding: 28px 24px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: linear-gradient(175deg, #ffffff, #f5faff);
+            animation: fade-up 0.7s ease both;
+        }
+
+        section:nth-of-type(2) {
+            animation-delay: 0.08s;
+        }
+
+        section:nth-of-type(3) {
+            animation-delay: 0.16s;
+        }
+
+        p {
+            margin: 0;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 20px;
+            display: grid;
+            gap: 6px;
+        }
+
+        a {
+            color: var(--accent-2);
+            text-decoration: none;
+            text-underline-offset: 4px;
+            text-decoration-thickness: 2px;
+            transition: color 0.2s ease, text-decoration-color 0.2s ease;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            color: #075985;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px 12px 30px;
+            font-size: 0.92rem;
+            color: var(--text-soft);
+        }
+
+        @keyframes rise-in {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fade-up {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes header-flow {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 16px 12px 26px;
+            }
+
+            header {
+                padding: 48px 20px 34px;
+            }
+
+            main {
+                padding: 16px;
+            }
+
+            section {
+                padding: 20px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header>
+            <h1>yourname</h1>
+            <p>インフラエンジニア</p>
+        </header>
+
+        <main>
+            <section>
+                <h2>自己紹介</h2>
+                <p>
+                    インフラエンジニアとしてオンプレミスを中心に、設計・構築・運用改善まで一貫して担当してきました。<br>
+                    Linuxサーバ（RHEL系）を基盤としたシステム構築、LAMP環境の構築、仮想化基盤（VMware/Proxmox）の設計・移行を主軸としています。<br>
+                    
+                    直近では、VMwareからProxmoxへの移行プロジェクトにおいてプロジェクトリーダーを担当し、移行設計・リソース設計・移行計画策定を手動しています。<br>
+                    また、オブザーバビリティツールの導入検討や、Grafanaを用いたキャパシティプランニングの可視化など、基盤の安定運用と改善施策の推進にも
+                    取り組んでいます。
+                    
+                    物理作業（ラッキング・キッティング）から仮想基盤設計、監視設計、運用改善まで対応可能であり、技術面だけでなくチームリーダー/プロジェクトリーダーとして
+                    の推進力も強みとしています。
+                </p>
+            </section>
+
+            <section>
+                <h2>スキル</h2>
+                <ul>
+                    <li>RHEL系/AlmaLinuxサーバ設計・構築・運用</li>
+                    <li>Ansibleによるサーバ構築自動化</li>
+                    <li>Grafanaを用いたサーバリソースの監視・可視化</li>
+                    <li>アラート設計/運用改善</li>
+                    <li>キャパシティプランニング設計</li>
+                    <li>ネットワーク設計・構築図作成</li>
+                    <li>サーバリプレース・物理配線設計</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>マネジメント</h2>
+                <ul>
+                    <li>プロジェクトリーダー経験（VMware→Proxmox移行プロジェクト）</li>
+                    <li>チームリーダー経験（5名規模）</li>
+                    <li>タスク管理・進捗管理（Notion）</li>
+                    <li>ドキュメント作成・レビュー</li>
+                    <li>技術選定・改善提案</li>
+                </ul>
+               
+            </section>
+        </main>
+
+        <footer>
+            &copy; 2026 yourname
+        </footer>
+    </div>
+</body>
+</html>
+
